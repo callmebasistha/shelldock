@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171b20"/>
+      <stop offset="1" stop-color="#0e1114"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#ink)"/>
+  <!-- port ring with an open bottom -->
+  <path d="M412.8 784.5 A 290 290 0 1 1 611.2 784.5" fill="none" stroke="#f2e9db" stroke-width="84" stroke-linecap="round"/>
+  <!-- copper deck bar closing the ring -->
+  <rect x="380" y="748" width="264" height="78" rx="39" fill="#e39c39"/>
+</svg>

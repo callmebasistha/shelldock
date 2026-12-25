@@ -1,0 +1,432 @@
+/* Terminal tabs, xterm frame, search, context menu and reconnect bar. */
+
+.terminal-tabs {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 34px;
+  padding: 5px 8px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  scrollbar-width: none;
+}
+
+.terminal-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.terminal-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 142px;
+  max-width: 230px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--text-dim);
+  background: transparent;
+}
+
+.terminal-tab:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.terminal-tab.active {
+  color: var(--text);
+  background: var(--bg-app);
+  border-color: var(--border);
+}
+
+.terminal-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.terminal-tab-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 3px 8px 10px;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.terminal-tab-icon {
+  flex: none;
+  opacity: 0.75;
+}
+
+.terminal-tab-label {
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.terminal-tab-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-faint);
+  opacity: 0;
+}
+
+.terminal-tab:hover .terminal-tab-close,
+.terminal-tab.active .terminal-tab-close {
+  opacity: 1;
+}
+
+.terminal-tab-close:hover {
+  color: var(--text);
+  background: var(--bg-active);
+}
+
+.terminal-panes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-app);
+}
+
+.terminal-panes[hidden],
+.terminal-pane[hidden] {
+  display: none;
+}
+
+.terminal-pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.terminal-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--terminal-bg, var(--bg-app));
+}
+
+.terminal-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 8px 8px 4px 10px;
+  background: var(--terminal-bg, var(--bg-app));
+}
+
+.terminal-container {
+  width: 100%;
+  height: 100%;
+}
+
+.terminal-container .xterm {
+  height: 100%;
+}
+
+.terminal-container .xterm-viewport {
+  scrollbar-width: thin;
+}
+
+/* Search */
+.terminal-search {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 4px 3px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+.terminal-search-icon {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.terminal-search input {
+  width: 210px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.terminal-search input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+.terminal-search-count {
+  min-width: 58px;
+  padding-right: 2px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.terminal-search-count.empty {
+  color: var(--warn);
+}
+
+.terminal-search .btn.icon {
+  padding: 2px 4px;
+  color: var(--text-dim);
+}
+
+.terminal-search .btn.icon:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+/* Small messages inside the terminal. */
+.terminal-notice {
+  position: absolute;
+  top: 46px;
+  right: 16px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 430px;
+  padding: 5px 5px 5px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.terminal-notice > svg {
+  flex: none;
+  color: var(--warn);
+}
+
+.terminal-notice .btn.icon {
+  flex: none;
+  padding: 2px 4px;
+}
+
+.terminal-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 18px;
+  z-index: 7;
+  padding: 4px 9px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 11px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Right-click menu. */
+.terminal-menu {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: 1px;
+  min-width: 172px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-pop);
+}
+
+.terminal-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  font-size: 12px;
+  text-align: left;
+}
+
+.terminal-menu-item:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.terminal-menu-item > svg {
+  flex: none;
+  opacity: 0.8;
+}
+
+/* End of session bar. */
+.reconnect-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel-2);
+}
+
+.reconnect-icon {
+  flex: none;
+  color: var(--warn);
+}
+
+.reconnect-bar.failed .reconnect-icon {
+  color: var(--danger);
+}
+
+.reconnect-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
+.reconnect-text strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reconnect-text > span {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.reconnect-bar .btn {
+  flex: none;
+  font-size: 11.5px;
+}
+
+/* Thin line under the terminal. */
+.terminal-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 25px;
+  padding: 0 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-faint);
+  font-size: 10.5px;
+  user-select: none;
+}
+
+.session-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.session-dot.connecting {
+  background: var(--warn);
+  animation: session-pulse 1.4s ease-in-out infinite;
+}
+
+.session-dot.connected {
+  background: var(--success);
+}
+
+.session-dot.exited {
+  background: var(--text-faint);
+}
+
+.session-dot.error {
+  background: var(--danger);
+}
+
+@keyframes session-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.terminal-state {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.terminal-state.error {
+  color: var(--danger);
+}
+
+.terminal-target {
+  padding-left: 7px;
+  overflow: hidden;
+  border-left: 1px solid var(--border);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.terminal-keys {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-faint);
+}
+
+.terminal-keys kbd {
+  padding: 0 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg-panel-2);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+@media (max-width: 1040px) {
+  .terminal-keys {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-dot.connecting {
+    animation: none;
+  }
+}
