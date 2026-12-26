@@ -90,6 +90,12 @@ export const sftpDisconnect = (sessionId: string) =>
 export const runHostCommand = (hostId: string, command: string) =>
   invoke<CommandResult>("run_host_command", { hostId, command });
 
+export const startTunnel = (hostId: string, spec: string) =>
+  invoke<string>("start_tunnel", { hostId, spec });
+
+export const stopTunnel = (tunnelId: string) =>
+  invoke<void>("stop_tunnel", { tunnelId });
+
 /** Backend errors arrive as a plain string. Fall back to a generic message. */
 /** True on macOS. Key chords differ there. */
 export const isMac = /Mac|iPhone|iPad/.test(navigator.platform);

@@ -1,4 +1,4 @@
-import { Code, FileInput, LayoutDashboard, Play, Plus, Search, Settings as SettingsIcon, Zap } from "lucide-react";
+import { Cable, Code, FileInput, LayoutDashboard, Play, Plus, Search, Settings as SettingsIcon, Zap } from "lucide-react";
 import { HostList } from "../../modules/hosts/HostList";
 import type { Host } from "../../lib/types";
 import { IconButton } from "../ui/IconButton";
@@ -26,6 +26,7 @@ type Props = {
   onSnippets: () => void;
   onDashboard: () => void;
   onMultiHost: () => void;
+  onTunnel: () => void;
 };
 
 export function Sidebar({
@@ -50,6 +51,7 @@ export function Sidebar({
   onSnippets,
   onDashboard,
   onMultiHost,
+  onTunnel,
 }: Props) {
   return (
     <>
@@ -113,6 +115,7 @@ export function Sidebar({
         <IconButton icon={Code} label="Snippets" onClick={onSnippets} />
         <IconButton icon={LayoutDashboard} label="Dashboard" onClick={onDashboard} />
         <IconButton icon={Play} label="Multi-host command" onClick={onMultiHost} />
+        <IconButton icon={Cable} label="SSH tunnel" onClick={onTunnel} />
         <IconButton icon={SettingsIcon} label="Settings" onClick={onSettings} />
       </div>
     </>
