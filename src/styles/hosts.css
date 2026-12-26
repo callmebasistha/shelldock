@@ -562,6 +562,56 @@
   color: var(--text-faint);
 }
 
+/* Snippets */
+.snippet-form {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.snippet-form input,
+.snippet-form textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+.snippet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.snippet-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel-2);
+}
+.snippet-meta {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.snippet-command {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.snippet-actions {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
 /* Toast */
 
 .toast {

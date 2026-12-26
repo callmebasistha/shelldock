@@ -10,6 +10,16 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
+pub struct Snippet {
+    pub id: String,
+    pub name: String,
+    pub command: String,
+    #[serde(default)]
+    pub description: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+#[serde(rename_all = "camelCase")]
 pub struct Settings {
     #[serde(default = "default_theme")]
     pub theme: String,
@@ -21,6 +31,8 @@ pub struct Settings {
     pub terminal_font: String,
     #[serde(default = "default_terminal_font_size")]
     pub terminal_font_size: u32,
+    #[serde(default)]
+    pub snippets: Vec<Snippet>,
 }
 
 fn default_theme() -> String {
@@ -47,6 +59,7 @@ impl Default for Settings {
             ui_font_size: default_ui_font_size(),
             terminal_font: default_terminal_font(),
             terminal_font_size: default_terminal_font_size(),
+            snippets: Vec::new(),
         }
     }
 }

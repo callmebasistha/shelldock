@@ -15,6 +15,7 @@ import { useHosts } from "./modules/hosts/useHosts";
 import { acceptHostKey, clearHostKey, errorText, probeHostKey } from "./lib/ipc";
 import { TerminalPanes } from "./modules/terminal/TerminalPanes";
 import { SftpDialog } from "./modules/sftp/SftpDialog";
+import { SnippetsDialog } from "./modules/snippets/SnippetsDialog";
 import { TerminalTabs } from "./modules/terminal/TerminalTabs";
 import { useTerminals } from "./modules/terminal/useTerminals";
 import type { Host, HostInput, HostKeyProbe, SecretAction, SessionStatus } from "./lib/types";
@@ -48,6 +49,7 @@ export default function App() {
   const [quickOpen, setQuickOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [sftpHost, setSftpHost] = useState<Host | null>(null);
+  const [snippetsOpen, setSnippetsOpen] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -228,6 +230,7 @@ export default function App() {
             onImport={() => setImporting(true)}
             onQuickConnect={() => setQuickOpen(true)}
             onSettings={() => setSettingsOpen(true)}
+            onSnippets={() => setSnippetsOpen(true)}
           />
         }
         main={
@@ -356,6 +359,8 @@ export default function App() {
       {sftpHost ? (
         <SftpDialog host={sftpHost} onClose={() => setSftpHost(null)} />
       ) : null}
+
+      {snippetsOpen ? <SnippetsDialog onClose={() => setSnippetsOpen(false)} /> : null}
 
       {quickOpen ? (
         <QuickConnect

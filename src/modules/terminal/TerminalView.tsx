@@ -272,6 +272,16 @@ export function TerminalView({ host, active, onStatusChange, onClose, onSplitHor
 
   useEffect(() => {
     if (!active) return;
+    const onRun = (event: Event) => {
+      const command = (event as CustomEvent<string>).detail;
+      if (command) session.write(`${command}\n`);
+    };
+    window.addEventListener("shelldock:run-snippet", onRun);
+    return () => window.removeEventListener("shelldock:run-snippet", onRun);
+  }, [active, session.write]);
+
+  useEffect(() => {
+    if (!active) return;
     const onKey = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
       const searchChord = isMac

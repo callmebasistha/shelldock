@@ -18,6 +18,7 @@ const DEFAULTS: Settings = {
   uiFontSize: 13,
   terminalFont: "\"SF Mono\", ui-monospace, Menlo, Consolas, \"Liberation Mono\", monospace",
   terminalFontSize: 13,
+  snippets: [],
 };
 
 export function SettingsProvider({ children }: { children: ReactNode }) {

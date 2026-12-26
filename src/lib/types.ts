@@ -72,12 +72,20 @@ export type HostKeyProbe = {
 
 export type SessionStatus = "connecting" | "connected" | "exited" | "error";
 
+export type Snippet = {
+  id: string;
+  name: string;
+  command: string;
+  description: string | null;
+};
+
 export type Settings = {
   theme: string;
   uiFont: string;
   uiFontSize: number;
   terminalFont: string;
   terminalFontSize: number;
+  snippets: Snippet[];
 };
 
 export const emptyHostInput: HostInput = {
