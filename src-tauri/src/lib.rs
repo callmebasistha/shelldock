@@ -46,6 +46,7 @@ pub fn run() {
             commands::sftp::sftp_download,
             commands::sftp::sftp_upload,
             commands::sftp::sftp_disconnect,
+            commands::run::run_host_command,
         ])
         .run(tauri::generate_context!())
         .expect("ShellDock failed to start");

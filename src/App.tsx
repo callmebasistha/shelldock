@@ -15,6 +15,7 @@ import { useHosts } from "./modules/hosts/useHosts";
 import { acceptHostKey, clearHostKey, errorText, probeHostKey } from "./lib/ipc";
 import { TerminalPanes } from "./modules/terminal/TerminalPanes";
 import { Dashboard } from "./modules/dashboard/Dashboard";
+import { MultiHostCommandDialog } from "./modules/multihost/MultiHostCommandDialog";
 import { SftpDialog } from "./modules/sftp/SftpDialog";
 import { SnippetsDialog } from "./modules/snippets/SnippetsDialog";
 import { TerminalTabs } from "./modules/terminal/TerminalTabs";
@@ -52,6 +53,7 @@ export default function App() {
   const [sftpHost, setSftpHost] = useState<Host | null>(null);
   const [snippetsOpen, setSnippetsOpen] = useState(false);
   const [dashboardOpen, setDashboardOpen] = useState(false);
+  const [multiHostOpen, setMultiHostOpen] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -234,6 +236,7 @@ export default function App() {
             onSettings={() => setSettingsOpen(true)}
             onSnippets={() => setSnippetsOpen(true)}
             onDashboard={() => setDashboardOpen(true)}
+            onMultiHost={() => setMultiHostOpen(true)}
           />
         }
         main={
@@ -374,6 +377,10 @@ export default function App() {
       ) : null}
 
       {snippetsOpen ? <SnippetsDialog onClose={() => setSnippetsOpen(false)} /> : null}
+
+      {multiHostOpen ? (
+        <MultiHostCommandDialog hosts={store.hosts} onClose={() => setMultiHostOpen(false)} />
+      ) : null}
 
       {quickOpen ? (
         <QuickConnect

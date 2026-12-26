@@ -84,6 +84,14 @@ export type Snippet = {
   description: string | null;
 };
 
+export type CommandResult = {
+  hostId: string;
+  stdout: string;
+  stderr: string;
+  exitCode: number | null;
+  error: string | null;
+};
+
 export type Settings = {
   theme: string;
   uiFont: string;

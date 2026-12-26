@@ -1,5 +1,5 @@
 import { Channel, invoke } from "@tauri-apps/api/core";
-import type { Host, HostInput, HostKeyProbe, SessionEvent, Settings, SftpEntry, SshPreview, StartedSession } from "./types";
+import type { CommandResult, Host, HostInput, HostKeyProbe, SessionEvent, Settings, SftpEntry, SshPreview, StartedSession } from "./types";
 
 /* One place for every backend call. Keeps module code free of strings. */
 
@@ -86,6 +86,9 @@ export const sftpUpload = (sessionId: string, local: string, remote: string) =>
 
 export const sftpDisconnect = (sessionId: string) =>
   invoke<void>("sftp_disconnect", { sessionId });
+
+export const runHostCommand = (hostId: string, command: string) =>
+  invoke<CommandResult>("run_host_command", { hostId, command });
 
 /** Backend errors arrive as a plain string. Fall back to a generic message. */
 /** True on macOS. Key chords differ there. */
