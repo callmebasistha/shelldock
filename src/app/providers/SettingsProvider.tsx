@@ -19,6 +19,13 @@ const DEFAULTS: Settings = {
   terminalFont: "\"SF Mono\", ui-monospace, Menlo, Consolas, \"Liberation Mono\", monospace",
   terminalFontSize: 13,
   snippets: [],
+  plugins: [
+    { id: "aws-ssm", enabled: false },
+    { id: "hetzner-cloud", enabled: false },
+    { id: "host-health", enabled: false },
+    { id: "docker", enabled: false },
+    { id: "tomcat-deploy", enabled: false },
+  ],
 };
 
 export function SettingsProvider({ children }: { children: ReactNode }) {

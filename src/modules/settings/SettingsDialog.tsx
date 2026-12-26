@@ -3,13 +3,14 @@ import { Dialog } from "../../app/ui/Dialog";
 import { useSettings } from "../../app/providers/SettingsProvider";
 import { useTheme } from "../../app/providers/ThemeProvider";
 import { FontSettings } from "./FontSettings";
+import { PluginSettings } from "./PluginSettings";
 import { ShortcutSettings } from "./ShortcutSettings";
 
 type Props = {
   onClose: () => void;
 };
 
-type Tab = "appearance" | "fonts" | "shortcuts";
+type Tab = "appearance" | "fonts" | "shortcuts" | "plugins";
 
 export function SettingsDialog({ onClose }: Props) {
   const [tab, setTab] = useState<Tab>("appearance");
@@ -44,6 +45,14 @@ export function SettingsDialog({ onClose }: Props) {
           >
             Shortcuts
           </button>
+          <button
+            type="button"
+            role="tab"
+            className={`settings-tab${tab === "plugins" ? " active" : ""}`}
+            onClick={() => setTab("plugins")}
+          >
+            Plugins
+          </button>
         </div>
 
         <div className="settings-body">
@@ -62,6 +71,8 @@ export function SettingsDialog({ onClose }: Props) {
           {tab === "fonts" ? <FontSettings /> : null}
 
           {tab === "shortcuts" ? <ShortcutSettings /> : null}
+
+          {tab === "plugins" ? <PluginSettings /> : null}
         </div>
 
         <p className="form-hint settings-note">

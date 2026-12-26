@@ -10,6 +10,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
+pub struct PluginState {
+    pub id: String,
+    #[serde(default)]
+    pub enabled: bool,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+#[serde(rename_all = "camelCase")]
 pub struct Snippet {
     pub id: String,
     pub name: String,
@@ -33,6 +41,8 @@ pub struct Settings {
     pub terminal_font_size: u32,
     #[serde(default)]
     pub snippets: Vec<Snippet>,
+    #[serde(default)]
+    pub plugins: Vec<PluginState>,
 }
 
 fn default_theme() -> String {
@@ -60,6 +70,13 @@ impl Default for Settings {
             terminal_font: default_terminal_font(),
             terminal_font_size: default_terminal_font_size(),
             snippets: Vec::new(),
+            plugins: vec![
+                PluginState { id: "aws-ssm".into(), enabled: false },
+                PluginState { id: "hetzner-cloud".into(), enabled: false },
+                PluginState { id: "host-health".into(), enabled: false },
+                PluginState { id: "docker".into(), enabled: false },
+                PluginState { id: "tomcat-deploy".into(), enabled: false },
+            ],
         }
     }
 }

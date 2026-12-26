@@ -77,6 +77,11 @@ export type HostKeyProbe = {
 
 export type SessionStatus = "connecting" | "connected" | "exited" | "error";
 
+export type PluginState = {
+  id: string;
+  enabled: boolean;
+};
+
 export type Snippet = {
   id: string;
   name: string;
@@ -99,6 +104,7 @@ export type Settings = {
   terminalFont: string;
   terminalFontSize: number;
   snippets: Snippet[];
+  plugins: PluginState[];
 };
 
 export const emptyHostInput: HostInput = {
