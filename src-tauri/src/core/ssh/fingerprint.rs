@@ -216,6 +216,7 @@ mod tests {
             key_path: None,
             color: None,
             notes: None,
+            proxy_jump: None,
             has_secret: false,
         }
     }

@@ -65,6 +65,7 @@ impl HostStore {
             key_path: input.key_path,
             color: input.color,
             notes: input.notes,
+            proxy_jump: input.proxy_jump,
             has_secret: false,
         }
     }
@@ -106,6 +107,7 @@ impl HostStore {
         slot.key_path = input.key_path;
         slot.color = input.color;
         slot.notes = input.notes;
+        slot.proxy_jump = input.proxy_jump;
 
         let updated = slot.clone();
         self.save()?;
@@ -256,6 +258,7 @@ mod tests {
             key_path: None,
             color: None,
             notes: None,
+            proxy_jump: None,
         }
     }
 

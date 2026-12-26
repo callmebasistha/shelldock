@@ -16,6 +16,7 @@ function toInput(host: Host): HostInput {
     keyPath: host.keyPath,
     color: host.color,
     notes: host.notes,
+    proxyJump: host.proxyJump,
   };
 }
 
@@ -53,6 +54,7 @@ export function HostEditor({ host, groups, onCancel, onSave }: Props) {
         group: form.group?.trim() || null,
         keyPath: form.keyPath?.trim() || null,
         notes: form.notes?.trim() || null,
+        proxyJump: form.proxyJump?.trim() || null,
       };
       const secret: SecretAction = clearSecret
         ? { kind: "clear" }
@@ -225,6 +227,16 @@ export function HostEditor({ host, groups, onCancel, onSave }: Props) {
             )}
           </div>
         ) : null}
+
+        <label className="field">
+          <span>Jump host (optional)</span>
+          <input
+            value={form.proxyJump ?? ""}
+            onChange={(e) => set("proxyJump", e.target.value)}
+            placeholder="user@bastion.example.com:22"
+            spellCheck={false}
+          />
+        </label>
 
         <label className="field">
           <span>Notes</span>

@@ -75,6 +75,7 @@ export function ImportSshConfigDialog({ groups, onCancel, onImport }: Props) {
           keyPath: entry.keyPath,
           color: null,
           notes: null,
+          proxyJump: null,
         }));
       await onImport(inputs);
     } catch (e) {

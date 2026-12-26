@@ -13,6 +13,7 @@ export type Host = {
   keyPath: string | null;
   color: string | null;
   notes: string | null;
+  proxyJump: string | null;
   /** A password is saved in the system keychain. The password itself never leaves Rust. */
   hasSecret: boolean;
 };
@@ -98,4 +99,5 @@ export const emptyHostInput: HostInput = {
   keyPath: null,
   color: null,
   notes: null,
+  proxyJump: null,
 };

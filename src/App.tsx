@@ -14,6 +14,7 @@ import { Logo } from "./app/ui/Logo";
 import { useHosts } from "./modules/hosts/useHosts";
 import { acceptHostKey, clearHostKey, errorText, probeHostKey } from "./lib/ipc";
 import { TerminalPanes } from "./modules/terminal/TerminalPanes";
+import { Dashboard } from "./modules/dashboard/Dashboard";
 import { SftpDialog } from "./modules/sftp/SftpDialog";
 import { SnippetsDialog } from "./modules/snippets/SnippetsDialog";
 import { TerminalTabs } from "./modules/terminal/TerminalTabs";
@@ -50,6 +51,7 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [sftpHost, setSftpHost] = useState<Host | null>(null);
   const [snippetsOpen, setSnippetsOpen] = useState(false);
+  const [dashboardOpen, setDashboardOpen] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -231,6 +233,7 @@ export default function App() {
             onQuickConnect={() => setQuickOpen(true)}
             onSettings={() => setSettingsOpen(true)}
             onSnippets={() => setSnippetsOpen(true)}
+            onDashboard={() => setDashboardOpen(true)}
           />
         }
         main={
@@ -247,7 +250,17 @@ export default function App() {
             />
 
             <div className="main-detail" hidden={!detailVisible}>
-              {selected ? (
+              {dashboardOpen ? (
+                <Dashboard
+                  hosts={store.hosts}
+                  openHostIds={new Set(openTabs.map((tab) => tab.host.id))}
+                  onConnect={(host) => {
+                    setDashboardOpen(false);
+                    void connectHost(host);
+                  }}
+                  onNew={() => setEditor({ mode: "new" })}
+                />
+              ) : selected ? (
                 <HostDetail
                   host={selected}
                   onConnect={() => connectHost(selected)}

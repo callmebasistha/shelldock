@@ -26,6 +26,9 @@ pub struct Host {
     pub key_path: Option<String>,
     pub color: Option<String>,
     pub notes: Option<String>,
+    /// Optional jump host spec, e.g. "user@bastion:22". Passed to ssh as -J.
+    #[serde(default)]
+    pub proxy_jump: Option<String>,
     /// True when a password for this host sits in the keychain. A flag only,
     /// never the secret. Not part of `HostInput`: the UI cannot set it.
     #[serde(default)]
@@ -44,6 +47,8 @@ pub struct HostInput {
     pub key_path: Option<String>,
     pub color: Option<String>,
     pub notes: Option<String>,
+    #[serde(default)]
+    pub proxy_jump: Option<String>,
 }
 
 fn clean(value: &str) -> String {
@@ -172,6 +177,20 @@ impl HostInput {
                 Some(n)
             }
         });
+
+        self.proxy_jump = match self.proxy_jump {
+            Some(p) => {
+                let p = clean(&p);
+                if p.is_empty() {
+                    None
+                } else if has_control_chars(&p) {
+                    return Err("Jump host has an invalid character.".into());
+                } else {
+                    Some(p)
+                }
+            }
+            None => None,
+        };
 
         self.color = self.color.and_then(|c| {
             let c = clean(&c);

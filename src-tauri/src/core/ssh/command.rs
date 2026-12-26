@@ -115,6 +115,13 @@ pub fn build(host: &Host, known_hosts: Option<&std::path::Path>) -> Result<SshCo
         args.push("UpdateHostKeys=no".into());
     }
 
+    if let Some(jump) = &host.proxy_jump {
+        if !jump.is_empty() {
+            args.push("-J".into());
+            args.push(jump.clone());
+        }
+    }
+
     args.push(host.hostname.clone());
 
     Ok(SshCommand {
@@ -140,6 +147,7 @@ mod tests {
             key_path: None,
             color: None,
             notes: None,
+            proxy_jump: None,
             has_secret: false,
         }
     }

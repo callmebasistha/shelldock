@@ -67,6 +67,12 @@ export function HostDetail({ host, onConnect, onSftp, onEdit, onDuplicate, onDel
             <dd className="mono">{host.keyPath ?? "Not set"}</dd>
           </div>
         ) : null}
+        {host.proxyJump ? (
+          <div>
+            <dt>Jump host</dt>
+            <dd className="mono">{host.proxyJump}</dd>
+          </div>
+        ) : null}
         {host.auth === "password" ? (
           <div>
             <dt>Password</dt>

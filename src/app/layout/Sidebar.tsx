@@ -1,4 +1,4 @@
-import { Code, FileInput, Plus, Search, Settings as SettingsIcon, Zap } from "lucide-react";
+import { Code, FileInput, LayoutDashboard, Plus, Search, Settings as SettingsIcon, Zap } from "lucide-react";
 import { HostList } from "../../modules/hosts/HostList";
 import type { Host } from "../../lib/types";
 import { IconButton } from "../ui/IconButton";
@@ -24,6 +24,7 @@ type Props = {
   onQuickConnect: () => void;
   onSettings: () => void;
   onSnippets: () => void;
+  onDashboard: () => void;
 };
 
 export function Sidebar({
@@ -46,6 +47,7 @@ export function Sidebar({
   onQuickConnect,
   onSettings,
   onSnippets,
+  onDashboard,
 }: Props) {
   return (
     <>
@@ -107,6 +109,7 @@ export function Sidebar({
         <IconButton icon={Zap} label="Quick connect (Cmd/Ctrl+K)" onClick={onQuickConnect} />
         <IconButton icon={FileInput} label="Import from ~/.ssh/config" onClick={onImport} />
         <IconButton icon={Code} label="Snippets" onClick={onSnippets} />
+        <IconButton icon={LayoutDashboard} label="Dashboard" onClick={onDashboard} />
         <IconButton icon={SettingsIcon} label="Settings" onClick={onSettings} />
       </div>
     </>
