@@ -29,6 +29,12 @@ pub struct Host {
     /// Optional jump host spec, e.g. "user@bastion:22". Passed to ssh as -J.
     #[serde(default)]
     pub proxy_jump: Option<String>,
+    #[serde(default)]
+    pub local_forwards: Vec<String>,
+    #[serde(default)]
+    pub remote_forwards: Vec<String>,
+    #[serde(default)]
+    pub dynamic_forwards: Vec<String>,
     /// True when a password for this host sits in the keychain. A flag only,
     /// never the secret. Not part of `HostInput`: the UI cannot set it.
     #[serde(default)]
@@ -49,6 +55,12 @@ pub struct HostInput {
     pub notes: Option<String>,
     #[serde(default)]
     pub proxy_jump: Option<String>,
+    #[serde(default)]
+    pub local_forwards: Vec<String>,
+    #[serde(default)]
+    pub remote_forwards: Vec<String>,
+    #[serde(default)]
+    pub dynamic_forwards: Vec<String>,
 }
 
 fn clean(value: &str) -> String {
@@ -191,6 +203,21 @@ impl HostInput {
             }
             None => None,
         };
+
+        for list in [&mut self.local_forwards, &mut self.remote_forwards, &mut self.dynamic_forwards] {
+            let mut cleaned = Vec::new();
+            for item in list.drain(..) {
+                let item = clean(&item);
+                if item.is_empty() {
+                    continue;
+                }
+                if has_control_chars(&item) {
+                    return Err("Port forward has an invalid character.".into());
+                }
+                cleaned.push(item);
+            }
+            *list = cleaned;
+        }
 
         self.color = self.color.and_then(|c| {
             let c = clean(&c);

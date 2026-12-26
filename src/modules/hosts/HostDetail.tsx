@@ -73,6 +73,24 @@ export function HostDetail({ host, onConnect, onSftp, onEdit, onDuplicate, onDel
             <dd className="mono">{host.proxyJump}</dd>
           </div>
         ) : null}
+        {host.localForwards.length ? (
+          <div>
+            <dt>Local forwards</dt>
+            <dd className="mono">{host.localForwards.join(", ")}</dd>
+          </div>
+        ) : null}
+        {host.remoteForwards.length ? (
+          <div>
+            <dt>Remote forwards</dt>
+            <dd className="mono">{host.remoteForwards.join(", ")}</dd>
+          </div>
+        ) : null}
+        {host.dynamicForwards.length ? (
+          <div>
+            <dt>Dynamic forwards</dt>
+            <dd className="mono">{host.dynamicForwards.join(", ")}</dd>
+          </div>
+        ) : null}
         {host.auth === "password" ? (
           <div>
             <dt>Password</dt>

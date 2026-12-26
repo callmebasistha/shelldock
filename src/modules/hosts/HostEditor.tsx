@@ -17,6 +17,9 @@ function toInput(host: Host): HostInput {
     color: host.color,
     notes: host.notes,
     proxyJump: host.proxyJump,
+    localForwards: host.localForwards,
+    remoteForwards: host.remoteForwards,
+    dynamicForwards: host.dynamicForwards,
   };
 }
 
@@ -55,6 +58,9 @@ export function HostEditor({ host, groups, onCancel, onSave }: Props) {
         keyPath: form.keyPath?.trim() || null,
         notes: form.notes?.trim() || null,
         proxyJump: form.proxyJump?.trim() || null,
+        localForwards: (form.localForwards ?? []).map((s) => s.trim()).filter(Boolean),
+        remoteForwards: (form.remoteForwards ?? []).map((s) => s.trim()).filter(Boolean),
+        dynamicForwards: (form.dynamicForwards ?? []).map((s) => s.trim()).filter(Boolean),
       };
       const secret: SecretAction = clearSecret
         ? { kind: "clear" }
@@ -235,6 +241,36 @@ export function HostEditor({ host, groups, onCancel, onSave }: Props) {
             onChange={(e) => set("proxyJump", e.target.value)}
             placeholder="user@bastion.example.com:22"
             spellCheck={false}
+          />
+        </label>
+
+        <label className="field">
+          <span>Local forwards (one per line)</span>
+          <textarea
+            value={(form.localForwards ?? []).join("\n")}
+            onChange={(e) => set("localForwards", e.target.value.split("\n"))}
+            rows={2}
+            placeholder="8080:localhost:80"
+          />
+        </label>
+
+        <label className="field">
+          <span>Remote forwards (one per line)</span>
+          <textarea
+            value={(form.remoteForwards ?? []).join("\n")}
+            onChange={(e) => set("remoteForwards", e.target.value.split("\n"))}
+            rows={2}
+            placeholder="9090:localhost:9090"
+          />
+        </label>
+
+        <label className="field">
+          <span>Dynamic forwards (one per line)</span>
+          <textarea
+            value={(form.dynamicForwards ?? []).join("\n")}
+            onChange={(e) => set("dynamicForwards", e.target.value.split("\n"))}
+            rows={2}
+            placeholder="1080"
           />
         </label>
 

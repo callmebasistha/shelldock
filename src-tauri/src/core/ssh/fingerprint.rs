@@ -217,6 +217,9 @@ mod tests {
             color: None,
             notes: None,
             proxy_jump: None,
+            local_forwards: Vec::new(),
+            remote_forwards: Vec::new(),
+            dynamic_forwards: Vec::new(),
             has_secret: false,
         }
     }

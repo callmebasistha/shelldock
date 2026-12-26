@@ -66,6 +66,9 @@ impl HostStore {
             color: input.color,
             notes: input.notes,
             proxy_jump: input.proxy_jump,
+            local_forwards: input.local_forwards,
+            remote_forwards: input.remote_forwards,
+            dynamic_forwards: input.dynamic_forwards,
             has_secret: false,
         }
     }
@@ -108,6 +111,9 @@ impl HostStore {
         slot.color = input.color;
         slot.notes = input.notes;
         slot.proxy_jump = input.proxy_jump;
+        slot.local_forwards = input.local_forwards;
+        slot.remote_forwards = input.remote_forwards;
+        slot.dynamic_forwards = input.dynamic_forwards;
 
         let updated = slot.clone();
         self.save()?;
@@ -259,6 +265,9 @@ mod tests {
             color: None,
             notes: None,
             proxy_jump: None,
+            local_forwards: Vec::new(),
+            remote_forwards: Vec::new(),
+            dynamic_forwards: Vec::new(),
         }
     }
 

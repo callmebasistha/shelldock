@@ -76,6 +76,9 @@ export function ImportSshConfigDialog({ groups, onCancel, onImport }: Props) {
           color: null,
           notes: null,
           proxyJump: null,
+          localForwards: [],
+          remoteForwards: [],
+          dynamicForwards: [],
         }));
       await onImport(inputs);
     } catch (e) {

@@ -14,6 +14,9 @@ export type Host = {
   color: string | null;
   notes: string | null;
   proxyJump: string | null;
+  localForwards: string[];
+  remoteForwards: string[];
+  dynamicForwards: string[];
   /** A password is saved in the system keychain. The password itself never leaves Rust. */
   hasSecret: boolean;
 };
@@ -100,4 +103,7 @@ export const emptyHostInput: HostInput = {
   color: null,
   notes: null,
   proxyJump: null,
+  localForwards: [],
+  remoteForwards: [],
+  dynamicForwards: [],
 };

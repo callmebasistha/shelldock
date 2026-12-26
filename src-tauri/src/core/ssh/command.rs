@@ -122,6 +122,19 @@ pub fn build(host: &Host, known_hosts: Option<&std::path::Path>) -> Result<SshCo
         }
     }
 
+    for forward in &host.local_forwards {
+        args.push("-L".into());
+        args.push(forward.clone());
+    }
+    for forward in &host.remote_forwards {
+        args.push("-R".into());
+        args.push(forward.clone());
+    }
+    for forward in &host.dynamic_forwards {
+        args.push("-D".into());
+        args.push(forward.clone());
+    }
+
     args.push(host.hostname.clone());
 
     Ok(SshCommand {
@@ -148,6 +161,9 @@ mod tests {
             color: None,
             notes: None,
             proxy_jump: None,
+            local_forwards: Vec::new(),
+            remote_forwards: Vec::new(),
+            dynamic_forwards: Vec::new(),
             has_secret: false,
         }
     }
