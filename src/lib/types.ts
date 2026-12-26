@@ -50,6 +50,14 @@ export type SessionEvent =
 
 export type StartedSession = { sessionId: string };
 
+export type SftpEntry = {
+  name: string;
+  path: string;
+  isDir: boolean;
+  size: number;
+  modified: number | null;
+};
+
 export type ScannedKey = {
   keyType: string;
   fingerprint: string;

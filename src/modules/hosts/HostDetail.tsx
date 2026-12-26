@@ -1,10 +1,11 @@
-import { Copy, KeyRound, Pencil, Terminal, Trash2 } from "lucide-react";
+import { Copy, FolderOpen, KeyRound, Pencil, Terminal, Trash2 } from "lucide-react";
 import { IconButton } from "../../app/ui/IconButton";
 import type { Host } from "../../lib/types";
 
 type Props = {
   host: Host;
   onConnect: () => void;
+  onSftp: () => void;
   onEdit: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
@@ -16,7 +17,7 @@ const authLabel: Record<Host["auth"], string> = {
   password: "Password",
 };
 
-export function HostDetail({ host, onConnect, onEdit, onDuplicate, onDelete }: Props) {
+export function HostDetail({ host, onConnect, onSftp, onEdit, onDuplicate, onDelete }: Props) {
   return (
     <section className="host-detail">
       <header className="host-detail-head">
@@ -32,6 +33,9 @@ export function HostDetail({ host, onConnect, onEdit, onDuplicate, onDelete }: P
           <IconButton icon={Trash2} label="Delete host" variant="danger" onClick={onDelete} />
           <button type="button" className="btn primary" onClick={onConnect}>
             <Terminal size={13} strokeWidth={2} aria-hidden /> Connect
+          </button>
+          <button type="button" className="btn" onClick={onSftp}>
+            <FolderOpen size={13} strokeWidth={2} aria-hidden /> Files
           </button>
         </div>
       </header>

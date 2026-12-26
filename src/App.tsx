@@ -14,6 +14,7 @@ import { Logo } from "./app/ui/Logo";
 import { useHosts } from "./modules/hosts/useHosts";
 import { acceptHostKey, clearHostKey, errorText, probeHostKey } from "./lib/ipc";
 import { TerminalPanes } from "./modules/terminal/TerminalPanes";
+import { SftpDialog } from "./modules/sftp/SftpDialog";
 import { TerminalTabs } from "./modules/terminal/TerminalTabs";
 import { useTerminals } from "./modules/terminal/useTerminals";
 import type { Host, HostInput, HostKeyProbe, SecretAction, SessionStatus } from "./lib/types";
@@ -23,6 +24,7 @@ import "./styles/hosts.css";
 import "./styles/terminal.css";
 import "./styles/quickconnect.css";
 import "./styles/settings.css";
+import "./styles/sftp.css";
 
 type EditorState = { mode: "new" } | { mode: "edit"; host: Host } | null;
 
@@ -45,6 +47,7 @@ export default function App() {
   const [keyBusy, setKeyBusy] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [sftpHost, setSftpHost] = useState<Host | null>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -245,6 +248,7 @@ export default function App() {
                 <HostDetail
                   host={selected}
                   onConnect={() => connectHost(selected)}
+                  onSftp={() => setSftpHost(selected)}
                   onEdit={() => setEditor({ mode: "edit", host: selected })}
                   onDuplicate={() => void duplicateHost(selected)}
                   onDelete={() => setToDelete(selected)}
@@ -346,6 +350,10 @@ export default function App() {
       ) : null}
 
       {settingsOpen ? <SettingsDialog onClose={() => setSettingsOpen(false)} /> : null}
+
+      {sftpHost ? (
+        <SftpDialog host={sftpHost} onClose={() => setSftpHost(null)} />
+      ) : null}
 
       {quickOpen ? (
         <QuickConnect

@@ -38,6 +38,14 @@ pub fn run() {
             commands::sessions::close_session,
             commands::settings::get_settings,
             commands::settings::save_settings,
+            commands::sftp::sftp_connect,
+            commands::sftp::sftp_list,
+            commands::sftp::sftp_mkdir,
+            commands::sftp::sftp_delete,
+            commands::sftp::sftp_rename,
+            commands::sftp::sftp_download,
+            commands::sftp::sftp_upload,
+            commands::sftp::sftp_disconnect,
         ])
         .run(tauri::generate_context!())
         .expect("ShellDock failed to start");

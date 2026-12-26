@@ -1,5 +1,5 @@
 import { Channel, invoke } from "@tauri-apps/api/core";
-import type { Host, HostInput, HostKeyProbe, SessionEvent, Settings, SshPreview, StartedSession } from "./types";
+import type { Host, HostInput, HostKeyProbe, SessionEvent, Settings, SftpEntry, SshPreview, StartedSession } from "./types";
 
 /* One place for every backend call. Keeps module code free of strings. */
 
@@ -63,6 +63,29 @@ export const resizeSession = (sessionId: string, cols: number, rows: number) =>
 
 export const closeSession = (sessionId: string) =>
   invoke<null>("close_session", { sessionId });
+
+export const sftpConnect = (hostId: string) => invoke<string>("sftp_connect", { hostId });
+
+export const sftpList = (sessionId: string, path: string) =>
+  invoke<SftpEntry[]>("sftp_list", { sessionId, path });
+
+export const sftpMkdir = (sessionId: string, path: string) =>
+  invoke<void>("sftp_mkdir", { sessionId, path });
+
+export const sftpDelete = (sessionId: string, path: string, isDir: boolean) =>
+  invoke<void>("sftp_delete", { sessionId, path, isDir });
+
+export const sftpRename = (sessionId: string, from: string, to: string) =>
+  invoke<void>("sftp_rename", { sessionId, from, to });
+
+export const sftpDownload = (sessionId: string, remote: string, local: string) =>
+  invoke<number>("sftp_download", { sessionId, remote, local });
+
+export const sftpUpload = (sessionId: string, local: string, remote: string) =>
+  invoke<number>("sftp_upload", { sessionId, local, remote });
+
+export const sftpDisconnect = (sessionId: string) =>
+  invoke<void>("sftp_disconnect", { sessionId });
 
 /** Backend errors arrive as a plain string. Fall back to a generic message. */
 /** True on macOS. Key chords differ there. */
