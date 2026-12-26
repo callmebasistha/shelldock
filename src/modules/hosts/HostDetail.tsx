@@ -91,6 +91,12 @@ export function HostDetail({ host, onConnect, onSftp, onEdit, onDuplicate, onDel
             <dd className="mono">{host.dynamicForwards.join(", ")}</dd>
           </div>
         ) : null}
+        {host.extraOptions.length ? (
+          <div>
+            <dt>Extra SSH options</dt>
+            <dd className="mono">{host.extraOptions.join(", ")}</dd>
+          </div>
+        ) : null}
         {host.auth === "password" ? (
           <div>
             <dt>Password</dt>

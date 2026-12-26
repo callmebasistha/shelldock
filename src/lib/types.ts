@@ -17,6 +17,7 @@ export type Host = {
   localForwards: string[];
   remoteForwards: string[];
   dynamicForwards: string[];
+  extraOptions: string[];
   /** A password is saved in the system keychain. The password itself never leaves Rust. */
   hasSecret: boolean;
 };
@@ -106,4 +107,5 @@ export const emptyHostInput: HostInput = {
   localForwards: [],
   remoteForwards: [],
   dynamicForwards: [],
+  extraOptions: [],
 };

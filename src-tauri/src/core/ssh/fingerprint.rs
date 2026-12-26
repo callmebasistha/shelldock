@@ -220,6 +220,7 @@ mod tests {
             local_forwards: Vec::new(),
             remote_forwards: Vec::new(),
             dynamic_forwards: Vec::new(),
+            extra_options: Vec::new(),
             has_secret: false,
         }
     }

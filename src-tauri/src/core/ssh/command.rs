@@ -135,6 +135,10 @@ pub fn build(host: &Host, known_hosts: Option<&std::path::Path>) -> Result<SshCo
         args.push(forward.clone());
     }
 
+    for option in &host.extra_options {
+        args.push(option.clone());
+    }
+
     args.push(host.hostname.clone());
 
     Ok(SshCommand {
@@ -164,6 +168,7 @@ mod tests {
             local_forwards: Vec::new(),
             remote_forwards: Vec::new(),
             dynamic_forwards: Vec::new(),
+            extra_options: Vec::new(),
             has_secret: false,
         }
     }

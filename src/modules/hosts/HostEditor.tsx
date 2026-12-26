@@ -20,6 +20,7 @@ function toInput(host: Host): HostInput {
     localForwards: host.localForwards,
     remoteForwards: host.remoteForwards,
     dynamicForwards: host.dynamicForwards,
+    extraOptions: host.extraOptions,
   };
 }
 
@@ -61,6 +62,7 @@ export function HostEditor({ host, groups, onCancel, onSave }: Props) {
         localForwards: (form.localForwards ?? []).map((s) => s.trim()).filter(Boolean),
         remoteForwards: (form.remoteForwards ?? []).map((s) => s.trim()).filter(Boolean),
         dynamicForwards: (form.dynamicForwards ?? []).map((s) => s.trim()).filter(Boolean),
+        extraOptions: (form.extraOptions ?? []).map((s) => s.trim()).filter(Boolean),
       };
       const secret: SecretAction = clearSecret
         ? { kind: "clear" }
@@ -271,6 +273,16 @@ export function HostEditor({ host, groups, onCancel, onSave }: Props) {
             onChange={(e) => set("dynamicForwards", e.target.value.split("\n"))}
             rows={2}
             placeholder="1080"
+          />
+        </label>
+
+        <label className="field">
+          <span>Extra SSH options (one per line)</span>
+          <textarea
+            value={(form.extraOptions ?? []).join("\n")}
+            onChange={(e) => set("extraOptions", e.target.value.split("\n"))}
+            rows={2}
+            placeholder="-o ServerAliveInterval=60"
           />
         </label>
 

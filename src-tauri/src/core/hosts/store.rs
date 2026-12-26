@@ -69,6 +69,7 @@ impl HostStore {
             local_forwards: input.local_forwards,
             remote_forwards: input.remote_forwards,
             dynamic_forwards: input.dynamic_forwards,
+            extra_options: input.extra_options,
             has_secret: false,
         }
     }
@@ -114,6 +115,7 @@ impl HostStore {
         slot.local_forwards = input.local_forwards;
         slot.remote_forwards = input.remote_forwards;
         slot.dynamic_forwards = input.dynamic_forwards;
+        slot.extra_options = input.extra_options;
 
         let updated = slot.clone();
         self.save()?;
@@ -268,6 +270,7 @@ mod tests {
             local_forwards: Vec::new(),
             remote_forwards: Vec::new(),
             dynamic_forwards: Vec::new(),
+            extra_options: Vec::new(),
         }
     }
 

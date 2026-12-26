@@ -35,6 +35,8 @@ pub struct Host {
     pub remote_forwards: Vec<String>,
     #[serde(default)]
     pub dynamic_forwards: Vec<String>,
+    #[serde(default)]
+    pub extra_options: Vec<String>,
     /// True when a password for this host sits in the keychain. A flag only,
     /// never the secret. Not part of `HostInput`: the UI cannot set it.
     #[serde(default)]
@@ -61,6 +63,8 @@ pub struct HostInput {
     pub remote_forwards: Vec<String>,
     #[serde(default)]
     pub dynamic_forwards: Vec<String>,
+    #[serde(default)]
+    pub extra_options: Vec<String>,
 }
 
 fn clean(value: &str) -> String {
@@ -218,6 +222,19 @@ impl HostInput {
             }
             *list = cleaned;
         }
+
+        let mut cleaned = Vec::new();
+        for item in self.extra_options.drain(..) {
+            let item = clean(&item);
+            if item.is_empty() {
+                continue;
+            }
+            if has_control_chars(&item) {
+                return Err("SSH option has an invalid character.".into());
+            }
+            cleaned.push(item);
+        }
+        self.extra_options = cleaned;
 
         self.color = self.color.and_then(|c| {
             let c = clean(&c);
