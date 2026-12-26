@@ -274,11 +274,13 @@ export default function App() {
             </div>
 
             <TerminalPanes
-              tabs={openTabs}
+              tabs={terminals.tabs}
+              hosts={store.hosts}
               activeId={terminals.activeId}
               visible={!detailVisible}
               onStatus={changeTabStatus}
-              onClose={closeTab}
+              onClosePane={terminals.closePane}
+              onSplit={terminals.splitPane}
             />
           </div>
         }

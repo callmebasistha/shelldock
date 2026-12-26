@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { AlertTriangle, ClipboardPaste, Copy, Eraser, Search, X } from "lucide-react";
+import { AlertTriangle, ClipboardPaste, Columns2, Copy, Eraser, Rows2, Search, X } from "lucide-react";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { SearchAddon } from "@xterm/addon-search";
@@ -21,6 +21,8 @@ type Props = {
   active: boolean;
   onStatusChange?: (status: SessionStatus) => void;
   onClose: () => void;
+  onSplitHorizontal?: () => void;
+  onSplitVertical?: () => void;
 };
 
 type MenuState = { x: number; y: number; canCopy: boolean };
@@ -56,7 +58,7 @@ function searchOptions(theme: "dark" | "light", incremental: boolean): ISearchOp
   return { incremental, decorations };
 }
 
-export function TerminalView({ host, active, onStatusChange, onClose }: Props) {
+export function TerminalView({ host, active, onStatusChange, onClose, onSplitHorizontal, onSplitVertical }: Props) {
   const { theme } = useTheme();
   const { settings } = useSettings();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -438,6 +440,20 @@ export function TerminalView({ host, active, onStatusChange, onClose }: Props) {
         <span className={`terminal-state ${session.status}`}>{statusLabel[session.status]}</span>
         <span className="terminal-target mono" title={target}>
           {target}
+        </span>
+        <span className="terminal-split">
+          <IconButton
+            icon={Columns2}
+            label="Split side by side"
+            variant="plain"
+            onClick={() => onSplitHorizontal?.()}
+          />
+          <IconButton
+            icon={Rows2}
+            label="Split top and bottom"
+            variant="plain"
+            onClick={() => onSplitVertical?.()}
+          />
         </span>
         <span className="spacer" />
         <span className="terminal-keys">
